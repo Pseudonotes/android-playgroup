@@ -52,6 +52,7 @@ dependencies {
 
     implementation(libs.serialization.json)
     implementation(libs.sqldelight.android.driver)
+    implementation(libs.sqldelight.coroutines.extensions)
 
 
     implementation(libs.androidx.core.ktx)

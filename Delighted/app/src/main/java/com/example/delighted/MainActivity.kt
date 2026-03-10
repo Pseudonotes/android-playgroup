@@ -70,9 +70,12 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            val todos = mainViewModel.todos.collectAsState(emptyList())
+
             DelightedTheme {
+
                 MainApp(
-                    todos = mainViewModel.todos.collectAsState().value,
+                    todos = todos.value,
                     onCreateTodo = mainViewModel::createTodo
                 )
             }
@@ -169,7 +172,9 @@ fun MainApp(todos: List<Todos>, onCreateTodo: (String, String) -> Unit = { _, _ 
                     sheetState = bottomSheetState
                 ) {
                     Column(
-                        modifier=Modifier.fillMaxWidth().padding(12.dp)
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp)
                     ) {
 
                         TextField(
